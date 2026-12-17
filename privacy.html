@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — TaxReceipt Exporter for Amazon</title>
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --navy: #0F2958;
+      --text: #0F172A;
+      --body: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 36px 20px 64px;
+    }
+    .doc {
+      max-width: 820px;
+      margin: 0 auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 38px 42px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+    }
+    @media (max-width: 600px) { .doc { padding: 24px 20px; } }
+    .back-link {
+      display: inline-block;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--navy);
+      text-decoration: none;
+    }
+    h1 { font-size: 28px; color: var(--navy); margin-bottom: 6px; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 22px; }
+    .summary-box {
+      background: var(--emerald-bg);
+      border: 1px solid var(--emerald-border);
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin-bottom: 26px;
+      color: #065F46;
+      font-size: 14px;
+    }
+    h2 {
+      font-size: 18px;
+      color: var(--navy);
+      margin: 26px 0 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+    p, li { font-size: 14.5px; color: var(--body); margin-bottom: 10px; }
+    ul { padding-left: 22px; margin-bottom: 12px; }
+    code {
+      font-family: Consolas, monospace;
+      font-size: 13px;
+      background: #F1F5F9;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+    .footer {
+      margin-top: 34px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="doc">
+    <a href="index.html" class="back-link">&larr; Back to TaxReceipt Exporter for Amazon</a>
+    <h1>Privacy Policy</h1>
+    <p class="updated">Effective Date: December 17, 2026 &nbsp;|&nbsp; Product: TaxReceipt Exporter for Amazon — Orders CSV &amp; PDF</p>
+
+    <div class="summary-box">
+      <strong>Plain-English Summary:</strong> We do <strong>not</strong> collect, transmit, store, sell, or share your Amazon order history, receipts, tax categories, personal notes, or Amazon login credentials. All order extraction and CSV/PDF generation happen 100% locally inside your own Chrome browser.
+    </div>
+
+    <h2>1. Zero Collection of Amazon Order or Personal Data</h2>
+    <p>
+      TaxReceipt Exporter for Amazon operates with a strict <strong>local-first, zero-backend architecture</strong>. When you choose to sync your Amazon US orders, the extension reads order pages inside your existing logged-in browser session on <code>https://www.amazon.com/*</code> and stores parsed order records exclusively in your browser's local storage (<code>chrome.storage.local</code>).
+    </p>
+    <ul>
+      <li>We never ask for, read, or store your Amazon password or payment card CVV.</li>
+      <li>We never transmit your order lists, item titles, prices, tax notes, or exported CSV/PDF files to any external server.</li>
+      <li>We do not use Google Analytics, telemetry trackers, advertising pixels, or third-party data brokers.</li>
+      <li>You can erase all cached order data at any time by clicking <strong>"Clear Local Cache"</strong> inside the workspace or uninstalling the extension.</li>
+    </ul>
+
+    <h2>2. Optional Pro License Key Verification</h2>
+    <p>
+      If you purchase an optional Pro License Key, our merchant of record (<strong>Lemon Squeezy</strong>) processes your payment directly on their secure checkout page. Inside the extension, when you enter a license key to unlock Pro features, the extension sends <strong>only the license key string</strong> via HTTPS POST to <code>https://api.lemonsqueezy.com/v1/licenses/validate</code> to confirm key validity. No order data, browsing history, or Amazon account details are ever included in that request.
+    </p>
+
+    <h2>3. Minimal Chrome Permissions Explained</h2>
+    <p>We follow the principle of least privilege and request only the minimum permissions required for core functionality:</p>
+    <ul>
+      <li><code>activeTab</code> &amp; host permission <code>https://www.amazon.com/*</code>: Used strictly when you initiate an order sync to read order history and printable summary pages from your logged-in Amazon US session.</li>
+      <li><code>storage</code>: Used solely to cache your synced orders, pause/resume sync checkpoints, IRS Schedule-C categories, custom notes, and optional Pro license activation state locally on your device.</li>
+      <li><code>downloads</code>: Used strictly to save your locally generated CSV, PDF, and ZIP files to your computer's Downloads folder.</li>
+      <li>Host permission <code>https://api.lemonsqueezy.com/*</code>: Used solely to verify an optional Pro license key when you click "Activate Key".</li>
+    </ul>
+
+    <h2>4. Chrome Web Store User Data Policy Compliance</h2>
+    <p>
+      The use of information received from browser pages will adhere strictly to the <strong>Chrome Web Store User Data Policy</strong>, including the Limited Use requirements. We do not transfer, sell, or use user data for personalized advertising, creditworthiness, lending, or AI model training.
+    </p>
+
+    <h2>5. Contact Us</h2>
+    <p>
+      If you have any questions about this Privacy Policy, data deletion, or support, please contact us directly at:<br>
+      <strong>Email:</strong> <a href="mailto:wnbot888@gmail.com">wnbot888@gmail.com</a>
+    </p>
+
+    <div class="footer">
+      Independent utility tool. Not affiliated with, endorsed by, or sponsored by Amazon.com, Inc.
+    </div>
+  </main>
+</body>
+</html>

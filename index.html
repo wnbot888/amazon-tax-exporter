@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaxReceipt Exporter for Amazon — 1-Click 2026 Tax CSV &amp; PDF Receipt Exporter</title>
+  <meta name="description" content="1-Click Amazon US Order &amp; Receipt PDF Exporter for 2026 Taxes. 100% local Chrome extension, no Amazon password needed, IRS Schedule-C ready.">
+  <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --navy: #0F2958;
+      --navy-dark: #0A1D40;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --blue: #2563EB;
+      --blue-bg: #EFF6FF;
+      --text: #0F172A;
+      --body: #334155;
+      --muted: #64748B;
+      --border: #E2E8F0;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SF Mono", Consolas, "Liberation Mono", Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Navigation */
+    nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 66px;
+      gap: 16px;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 16px;
+    }
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #0F2958, #1E40AF);
+      color: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--body);
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--navy); }
+    @media (max-width: 680px) {
+      .nav-links .hide-sm { display: none; }
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .btn-primary {
+      background: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(15, 41, 88, 0.22);
+    }
+    .btn-primary:hover { background: var(--navy-dark); transform: translateY(-1px); }
+    .btn-emerald {
+      background: var(--emerald);
+      color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.24);
+    }
+    .btn-emerald:hover { background: #047857; transform: translateY(-1px); }
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border-color: #CBD5E1;
+    }
+    .btn-outline:hover { background: #F1F5F9; }
+    .btn-sm { padding: 8px 16px; font-size: 13.5px; }
+    .btn-block { width: 100%; }
+
+    /* Hero */
+    .hero {
+      padding: 68px 0 56px;
+      text-align: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-bg);
+      color: var(--emerald);
+      border: 1px solid var(--emerald-border);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      color: var(--navy);
+      max-width: 820px;
+      margin: 0 auto 18px;
+    }
+    .hero p.lead {
+      font-size: 17.5px;
+      color: var(--body);
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-cta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .trust-strip {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      margin-bottom: 42px;
+    }
+
+    /* Mockup Preview Card */
+    .preview-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 16px;
+      box-shadow: 0 22px 48px -12px rgba(15, 41, 88, 0.14);
+      overflow: hidden;
+      text-align: left;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    .preview-bar {
+      background: #0F2958;
+      color: #FFFFFF;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+    }
+    .preview-dots { display: flex; gap: 6px; }
+    .preview-dots span { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); }
+    .preview-body { padding: 20px; }
+    .preview-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) { .preview-kpis { grid-template-columns: 1fr; } }
+    .pkpi {
+      background: #F8FAFC;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .pkpi small { display: block; font-size: 11px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .pkpi strong { font-family: var(--font-mono); font-size: 20px; color: var(--navy); }
+    .pkpi strong.green { color: var(--emerald); }
+    .preview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12.5px;
+    }
+    .preview-table th {
+      text-align: left;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      background: #F8FAFC;
+    }
+    .preview-table td {
+      padding: 9px 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .mono { font-family: var(--font-mono); }
+    .chip {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--blue-bg);
+      color: var(--blue);
+    }
+    .chip-green { background: var(--emerald-bg); color: var(--emerald); }
+
+    /* Sections */
+    section.block { padding: 64px 0; }
+    section.block-alt { background: #FFFFFF; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { text-align: center; max-width: 680px; margin: 0 auto 42px; }
+    .sec-head h2 { font-size: 30px; color: var(--navy); letter-spacing: -0.02em; margin-bottom: 10px; }
+    .sec-head p { color: var(--body); font-size: 16px; }
+
+    /* Feature Grid */
+    .feat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 820px) { .feat-grid { grid-template-columns: 1fr; } }
+    .feat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .feat-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--blue-bg);
+      color: var(--navy);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+    .feat-card h3 { font-size: 16px; color: var(--navy); margin-bottom: 6px; }
+    .feat-card p { font-size: 14px; color: var(--body); }
+
+    /* Pricing Grid */
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .price-grid { grid-template-columns: 1fr; } }
+    .price-card {
+      background: #FFFFFF;
+      border: 1px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+    }
+    .price-card.featured {
+      border: 2px solid var(--emerald);
+      box-shadow: 0 14px 32px rgba(5, 150, 105, 0.12);
+    }
+    .price-tag {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #F1F5F9;
+      color: var(--body);
+      margin-bottom: 12px;
+    }
+    .price-card.featured .price-tag {
+      background: var(--emerald-bg);
+      color: var(--emerald);
+    }
+    .price-card h3 { font-size: 19px; color: var(--navy); }
+    .price-num {
+      font-family: var(--font-mono);
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 10px 0 4px;
+    }
+    .price-num span { font-size: 14px; font-weight: 500; color: var(--muted); font-family: var(--font-sans); }
+    .price-desc { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
+    .price-list {
+      list-style: none;
+      margin-bottom: 24px;
+      flex: 1;
+      font-size: 14px;
+      color: var(--body);
+    }
+    .price-list li {
+      padding: 5px 0 5px 22px;
+      position: relative;
+    }
+    .price-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--emerald);
+      font-weight: 800;
+    }
+
+    /* FAQ */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 760px) { .faq-grid { grid-template-columns: 1fr; } }
+    .faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .faq-item h4 { font-size: 15px; color: var(--navy); margin-bottom: 6px; }
+    .faq-item p { font-size: 13.8px; color: var(--body); }
+
+    /* Footer */
+    footer {
+      background: var(--navy-dark);
+      color: #CBD5E1;
+      padding: 40px 0;
+      font-size: 13.5px;
+    }
+    .footer-grid {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: #E2E8F0;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .footer-links a:hover { text-decoration: underline; }
+    .disclaimer {
+      margin-top: 20px;
+      font-size: 12.5px;
+      color: #94A3B8;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="wrap nav-inner">
+      <a href="#" class="logo">
+        <span class="logo-mark">T</span>
+        <span>TaxReceipt Exporter for Amazon</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features" class="hide-sm">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="#pricing" class="btn btn-primary btn-sm">Get Extension</a>
+      </div>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <div class="wrap">
+      <div class="hero-pill">100% Local Chrome Extension · Built for 2026 US Tax Filing</div>
+      <h1>1-Click Amazon US Order &amp; Receipt PDF Exporter for 2026 Taxes</h1>
+      <p class="lead">
+        Stop screenshotting hundreds of Amazon invoices one by one. Export clean IRS Schedule-C categorized CSVs, named PDF receipt ZIPs, and a merged CPA Binder — <strong>100% locally in your browser with zero Amazon passwords required.</strong>
+      </p>
+      <div class="hero-cta">
+        <a href="#pricing" class="btn btn-emerald">Install Free on Chrome Web Store</a>
+        <a href="#pricing" class="btn btn-outline">View One-Time Pricing ($19 / $29)</a>
+      </div>
+      <div class="trust-strip">
+        <span>✓ 100% Local Processing (No Cloud Uploads)</span>
+        <span>✓ Uses Your Logged-In Chrome Session</span>
+        <span>✓ One-Time Payment — No Subscriptions</span>
+      </div>
+
+      <!-- Visual Workspace Preview -->
+      <div class="preview-card">
+        <div class="preview-bar">
+          <div class="preview-dots"><span></span><span></span><span></span></div>
+          <span>TaxReceipt Exporter for Amazon — Local Tax Workspace</span>
+          <span style="color:#6EE7B7;">🔒 100% Local</span>
+        </div>
+        <div class="preview-body">
+          <div class="preview-kpis">
+            <div class="pkpi">
+              <small>Selected Business Orders</small>
+              <strong>18 / 25</strong>
+            </div>
+            <div class="pkpi">
+              <small>Total Deductible (2026)</small>
+              <strong class="green">$2,974.54</strong>
+            </div>
+            <div class="pkpi">
+              <small>Sales Tax Paid</small>
+              <strong>$224.80</strong>
+            </div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="preview-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Order ID</th>
+                  <th>Item</th>
+                  <th>Schedule-C</th>
+                  <th>Export File Name</th>
+                  <th style="text-align:right;">Total</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">2026-11-24</td>
+                  <td class="mono">114-8829104-6620192</td>
+                  <td>Dell UltraSharp 27" 4K USB-C Monitor</td>
+                  <td><span class="chip">Equipment</span></td>
+                  <td class="mono">2026-11-24_114-8829104-6620192_518.39.pdf</td>
+                  <td class="mono" style="text-align:right;font-weight:700;">$518.39</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-10-14</td>
+                  <td class="mono">114-2938471-5501928</td>
+                  <td>4x6 Thermal Shipping Labels + Packing Tape</td>
+                  <td><span class="chip chip-green">Shipping</span></td>
+                  <td class="mono">2026-10-14_114-2938471-5501928_66.95.pdf</td>
+                  <td class="mono" style="text-align:right;font-weight:700;">$66.95</td>
+                </tr>
+                <tr>
+                  <td class="mono">2026-04-10</td>
+                  <td class="mono">D01-6629104-1192837</td>
+                  <td>TurboTax Home &amp; Business (Digital)</td>
+                  <td><span class="chip">Software</span></td>
+                  <td class="mono">2026-04-10_D01-6629104-1192837_118.79.pdf</td>
+                  <td class="mono" style="text-align:right;font-weight:700;">$118.79</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features" class="block block-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Built for Sole Proprietors, Freelancers &amp; Bookkeepers</h2>
+        <p>Everything your CPA asks for at tax time — without messy spreadsheets, browser crashes, or handing your Amazon credentials to third-party servers.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat-card">
+          <div class="feat-icon">01</div>
+          <h3>100% Local &amp; Zero Passwords</h3>
+          <p>Runs directly inside your logged-in Chrome session on amazon.com. All parsing, categorization, CSV, and PDF generation stay strictly on your computer.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">02</div>
+          <h3>1-Click Personal Expense Filtering</h3>
+          <p>Mixed personal and business orders on one Amazon account? Search keywords like "Whole Foods" or "Dog Food" and bulk-uncheck personal purchases in one click.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">03</div>
+          <h3>IRS Schedule-C Categories &amp; Notes</h3>
+          <p>Tag orders as Office Supplies, Equipment, Software, Shipping, or Other, and add short deduction notes that print directly on each PDF receipt.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">04</div>
+          <h3>Clean CPA-Ready PDF Naming</h3>
+          <p>Every PDF receipt inside your ZIP archive is automatically named <code class="mono">YYYY-MM-DD_OrderID_Amount.pdf</code> for effortless audit filing.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">05</div>
+          <h3>Merged CPA Binder PDF</h3>
+          <p>Combine all selected receipts into a single multi-page PDF complete with a Cover Summary, Sales Tax totals, and Schedule-C category breakdown.</p>
+        </div>
+        <div class="feat-card">
+          <div class="feat-icon">06</div>
+          <h3>Human-Paced Sync &amp; Resume</h3>
+          <p>Uses gentle 600–1200ms delays, supports digital orders (D01) and refunds, saves checkpoints locally, and pauses safely if Amazon asks for verification.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="block">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Simple One-Time Pricing — Zero Subscriptions</h2>
+        <p>Try the workspace free with unlimited CSV export and 5 free PDF receipts. Upgrade only when you're ready to export your full year.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <span class="price-tag">Starter</span>
+          <h3>Free Tier</h3>
+          <div class="price-num">$0 <span>forever</span></div>
+          <p class="price-desc">Verify your orders and test receipt formatting risk-free.</p>
+          <ul class="price-list">
+            <li>Full local Amazon US order workspace</li>
+            <li>Built-in 25-order 2026 demo mode</li>
+            <li>Unlimited Basic CSV export (Excel UTF-8 BOM)</li>
+            <li>IRS Schedule-C filtering &amp; tagging</li>
+            <li>Export first 5 named PDF receipts in ZIP</li>
+          </ul>
+          <a href="#faq" class="btn btn-outline btn-block">Included on Chrome Web Store</a>
+        </div>
+
+        <div class="price-card">
+          <span class="price-tag">Single Tax Season</span>
+          <h3>2026 Tax Pass</h3>
+          <div class="price-num">$19 <span>one-time</span></div>
+          <p class="price-desc">Ideal for filing your 2026 federal &amp; state business taxes.</p>
+          <ul class="price-list">
+            <li>Everything in Free Tier</li>
+            <li>Unlimited PDF Receipt ZIP Export</li>
+            <li>Merged CPA Binder PDF + Cover Summary</li>
+            <li>QuickBooks / CPA Accounting CSV</li>
+            <li>Instant License Key via Lemon Squeezy</li>
+          </ul>
+          <a href="mailto:wnbot888@gmail.com?subject=TaxReceipt%20Exporter%202026%20Tax%20Pass" class="btn btn-primary btn-block">Buy 2026 Tax Pass — $19</a>
+        </div>
+
+        <div class="price-card featured">
+          <span class="price-tag">Best Value</span>
+          <h3>Lifetime All-Years</h3>
+          <div class="price-num">$29 <span>one-time</span></div>
+          <p class="price-desc">Pay once and use it every tax season without ever paying again.</p>
+          <ul class="price-list">
+            <li>Everything in 2026 Tax Pass</li>
+            <li>Unlimited exports for 2024, 2025, 2026 &amp; future years</li>
+            <li>All future v1.x parser &amp; PDF updates</li>
+            <li>No recurring billing, ever</li>
+            <li>Priority email support</li>
+          </ul>
+          <a href="mailto:wnbot888@gmail.com?subject=TaxReceipt%20Exporter%20Lifetime%20Pro" class="btn btn-emerald btn-block">Buy Lifetime Pro — $29</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="block block-alt">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Frequently Asked Questions</h2>
+        <p>Clear answers on security, compatibility, and refunds.</p>
+      </div>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h4>Do you ever see my Amazon password or order history?</h4>
+          <p>Never. TaxReceipt Exporter runs 100% locally inside your Chrome browser. There is no backend server collecting your orders. The only external network call is an optional license key check to Lemon Squeezy if you purchase Pro.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Which Amazon marketplaces are supported?</h4>
+          <p>v1.0 is built specifically for <strong>Amazon US (www.amazon.com)</strong>, including physical orders, multi-item orders, digital orders (<code>D01-...</code>), and refunded/canceled orders.</p>
+        </div>
+        <div class="faq-item">
+          <h4>Can I test it before buying Pro?</h4>
+          <p>Yes! You can load the built-in 25-order demo dataset or sync your real 2026 Amazon orders, export unlimited Basic CSV files, and export up to 5 real PDF receipts in a ZIP completely free.</p>
+        </div>
+        <div class="faq-item">
+          <h4>What is your refund policy?</h4>
+          <p>Because you can test CSV and 5 real PDF exports for free prior to purchasing, if you encounter any technical bug with Pro exports that we cannot resolve within 3 business days, email <a href="mailto:wnbot888@gmail.com">wnbot888@gmail.com</a> within 14 days for a full refund.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong style="color:#FFFFFF;font-size:16px;">TaxReceipt Exporter for Amazon</strong>
+          <p style="margin-top:6px;color:#94A3B8;">Local browser utility for US tax-ready Amazon order CSV &amp; PDF receipt archiving.</p>
+          <p style="margin-top:6px;">Support &amp; Inquiries: <a href="mailto:wnbot888@gmail.com" style="color:#6EE7B7;">wnbot888@gmail.com</a></p>
+        </div>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="mailto:wnbot888@gmail.com">Contact Support</a>
+        </div>
+      </div>
+      <div class="disclaimer">
+        Independent utility tool. Not affiliated with, endorsed by, or sponsored by Amazon.com, Inc.
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
