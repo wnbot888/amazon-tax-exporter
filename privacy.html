@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — TaxReceipt Exporter for Amazon</title>
+  <link rel="canonical" href="https://cleardeskkit.com/privacy.html">
   <style>
     :root {
       --bg: #F8FAFC;
@@ -82,7 +83,7 @@
 </head>
 <body>
   <main class="doc">
-    <a href="index.html" class="back-link">&larr; Back to TaxReceipt Exporter for Amazon</a>
+    <a href="https://cleardeskkit.com/" class="back-link">&larr; Back to TaxReceipt Exporter for Amazon (cleardeskkit.com)</a>
     <h1>Privacy Policy</h1>
     <p class="updated">Effective Date: December 17, 2026 &nbsp;|&nbsp; Product: TaxReceipt Exporter for Amazon — Orders CSV &amp; PDF</p>
 
@@ -103,7 +104,7 @@
 
     <h2>2. Optional Pro License Key Verification</h2>
     <p>
-      If you purchase an optional Pro License Key, our merchant of record (<strong>Lemon Squeezy</strong>) processes your payment directly on their secure checkout page. Inside the extension, when you enter a license key to unlock Pro features, the extension sends <strong>only the license key string</strong> via HTTPS POST to <code>https://api.lemonsqueezy.com/v1/licenses/validate</code> to confirm key validity. No order data, browsing history, or Amazon account details are ever included in that request.
+      If you purchase an optional Pro License Key, our merchant of record (<strong>Creem.io</strong>) processes your payment directly on their secure checkout page. Inside the extension, when you enter a license key to unlock Pro features, the extension sends <strong>only the license key string and a random browser instance ID</strong> via HTTPS POST to <code>https://api.creem.io/v1/licenses/activate</code> (or <code>/validate</code>) to confirm key validity. No order data, browsing history, or Amazon account details are ever included in that request.
     </p>
 
     <h2>3. Minimal Chrome Permissions Explained</h2>
@@ -112,7 +113,7 @@
       <li><code>activeTab</code> &amp; host permission <code>https://www.amazon.com/*</code>: Used strictly when you initiate an order sync to read order history and printable summary pages from your logged-in Amazon US session.</li>
       <li><code>storage</code>: Used solely to cache your synced orders, pause/resume sync checkpoints, IRS Schedule-C categories, custom notes, and optional Pro license activation state locally on your device.</li>
       <li><code>downloads</code>: Used strictly to save your locally generated CSV, PDF, and ZIP files to your computer's Downloads folder.</li>
-      <li>Host permission <code>https://api.lemonsqueezy.com/*</code>: Used solely to verify an optional Pro license key when you click "Activate Key".</li>
+      <li>Host permission <code>https://api.creem.io/*</code>: Used solely to verify an optional Pro license key when you click "Activate Key".</li>
     </ul>
 
     <h2>4. Chrome Web Store User Data Policy Compliance</h2>
