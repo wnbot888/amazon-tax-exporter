@@ -104,7 +104,7 @@
 
     <h2>2. Optional Pro License Key Verification</h2>
     <p>
-      If you purchase an optional Pro License Key, our merchant of record (<strong>Creem.io</strong>) processes your payment directly on their secure checkout page. Inside the extension, when you enter a license key to unlock Pro features, the extension sends <strong>only the license key string and a random browser instance ID</strong> via HTTPS POST to <code>https://api.creem.io/v1/licenses/activate</code> (or <code>/validate</code>) to confirm key validity. No order data, browsing history, or Amazon account details are ever included in that request.
+      If you purchase an optional Pro License Key, our merchant of record (<strong>Creem.io</strong>) processes your payment directly on their secure checkout page. Inside the extension, when you enter a license key to unlock Pro features, the extension sends <strong>only the license key string and a random browser instance ID</strong> via HTTPS POST to <code>https://api.creem.io/v1/client/licenses/activate</code> (or <code>/validate</code>) to confirm key validity. No order data, browsing history, or Amazon account details are ever included in that request.
     </p>
 
     <h2>3. Minimal Chrome Permissions Explained</h2>
