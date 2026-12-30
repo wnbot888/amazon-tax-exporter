@@ -27,14 +27,16 @@ Amazon discontinued the personal **"Download Order Reports"** CSV button, leavin
 | **Smart Auto-Categorize & Q1–Q4** | Auto-unchecks personal groceries, pet food, canceled, and refunded orders; tags IRS Schedule-C categories and slices totals by Full Year or Q1–Q4. |
 | **3 Accountant-Ready CSV Formats** | Orders CSV, granular Item-Level CSV (with **ASIN**), and QuickBooks Online CSV (with signed `Expense Amount (QBO)` and **1-to-1 `Receipt PDF Filename` mapping**). |
 | **Ctrl+F Searchable Vector PDFs** | Custom pure-JS native PDF 1.4 generator outputs selectable, Ctrl+F searchable individual PDF receipts (ZIP) or a single **Merged CPA Tax Binder PDF** with Cover Summary. |
-| **Flat One-Time Pricing** | Free forever for unlimited CSVs + 5 PDFs (plus built-in 25-order demo). Early-bird one-time Pro upgrade starts at $9 (no recurring subscriptions). |
+| **Flat One-Time Pricing** | Free forever for unlimited CSVs + 5 PDFs (plus built-in 25-order demo). Early-bird one-time Pro upgrade starts at $9 Single-Year (reg. $19) or $19 All-Years (reg. $29) — no recurring subscriptions. |
 
 ---
 
-## 2026 US Tax & Bookkeeping Guides
+## Free Tools & 2026 US Tax Guides
 
+- [Free Browser-Local Amazon CSV Tax Cleaner & Q1–Q4 Categorizer](https://cleardeskkit.com/free-amazon-csv-tax-cleaner.html) (100% offline, zero upload)
 - [How to Export Amazon Order History to CSV & PDF in 2026 (3 Working Methods)](https://cleardeskkit.com/how-to-export-amazon-orders-2026.html)
 - [How to Match "AMZN Mktp US" Credit Card Charges in QuickBooks Online (2026)](https://cleardeskkit.com/reconcile-amzn-mktp-us-quickbooks.html)
+- [Amazon Order History Reporter Alternative: CSV Scrapers vs. Searchable PDF Binders](https://cleardeskkit.com/amazon-order-history-reporter-alternative.html)
 - [Organizing Amazon Receipts for IRS Schedule-C Taxes](https://cleardeskkit.com/amazon-receipts-irs-schedule-c-guide.html)
 
 ---

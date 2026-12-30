@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Amazon CSV Tax Cleaner &amp; Schedule-C Categorizer (100% Local, No Upload)</title>
+  <link rel="canonical" href="https://cleardeskkit.com/free-amazon-csv-tax-cleaner.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23065F46'/%3E%3Cstop offset='100%25' stop-color='%230F766E'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='4' y='4' width='120' height='120' rx='28' fill='url(%23g)'/%3E%3Cpath d='M24 36 C24 30.5 28.5 26 34 26 L53 26 C57 26 60 28 62.5 31.5 L66 36 L94 36 C99.5 36 104 40.5 104 46 L104 90 C104 95.5 99.5 100 94 100 L34 100 C28.5 100 24 95.5 24 90 Z' fill='%23FFFFFF'/%3E%3Ccircle cx='94' cy='92' r='22' fill='%23F59E0B' stroke='%23065F46' stroke-width='6'/%3E%3Cpath d='M94 81 L94 97 M87 91 L94 98 L101 91' fill='none' stroke='%23FFFFFF' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <meta name="description" content="Drop any Amazon order CSV (including Retail.OrderHistory.1.csv) into this 100% browser-local tool to auto-exclude personal groceries & canceled orders, summarize Q1-Q4 totals, tag IRS Schedule-C categories, and export a clean CSV.">
+  <meta property="og:title" content="Free Amazon CSV Tax Cleaner &amp; Q1-Q4 Schedule-C Categorizer (100% Offline)">
+  <meta property="og:description" content="Clean raw Amazon order CSV files 100% locally in your browser. Zero uploads, Q1-Q4 quarterly summaries, Schedule-C auto-tagging, and 1-click clean CSV export.">
+  <meta property="og:url" content="https://cleardeskkit.com/free-amazon-csv-tax-cleaner.html">
+  <meta property="og:type" content="website">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Free Amazon CSV Tax Cleaner by ClearDesk",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web Browser (100% Local Offline)",
+    "url": "https://cleardeskkit.com/free-amazon-csv-tax-cleaner.html",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+    "description": "Free 100% client-side tool to clean Amazon order CSV files, filter out personal groceries and canceled orders, summarize Q1-Q4 totals, assign IRS Schedule-C categories, and export clean CSVs."
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #F3F6F5; --surface: #FFFFFF; --surface-soft: #F8FBFA;
+      --emerald-deep: #064E3B; --emerald: #065F46; --emerald-hover: #047857;
+      --emerald-bg: #ECFDF5; --emerald-border: #A7F3D0;
+      --amber: #D97706; --amber-bg: #FFFBEB; --amber-border: #FDE68A;
+      --danger: #B91C1C; --danger-bg: #FEF2F2;
+      --text: #0F172A; --body: #334155; --muted: #64748B; --border: #DCE5E2;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "SF Mono", Consolas, Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    nav { background: rgba(255,255,255,0.96); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
+    .nav-inner { max-width: 1140px; margin: 0 auto; padding: 0 20px; height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .logo { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; color: var(--emerald-deep); font-weight: 800; font-size: 15.5px; }
+    .logo svg { width: 30px; height: 30px; }
+    .nav-links { display: flex; align-items: center; gap: 16px; font-size: 13.5px; font-weight: 600; }
+    .nav-links a { text-decoration: none; color: var(--body); }
+    .nav-links a:hover { color: var(--emerald); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 9px 16px; border-radius: 8px; font-size: 13.5px; font-weight: 700; text-decoration: none; border: 1px solid transparent; cursor: pointer; transition: all 0.14s ease; font-family: inherit; }
+    .btn-primary { background: var(--emerald); color: #FFFFFF !important; }
+    .btn-primary:hover { background: var(--emerald-hover); }
+    .btn-amber { background: var(--amber); color: #FFFFFF !important; }
+    .btn-amber:hover { background: #B45309; }
+    .btn-outline { background: #FFFFFF; color: var(--emerald-deep) !important; border-color: #C2D1CC; }
+    .btn-outline:hover { background: var(--emerald-bg); }
+    .btn-dark { background: #0F172A; color: #FFFFFF !important; }
+    .btn-dark:hover { background: #1E293B; }
+    .btn-sm { padding: 6px 12px; font-size: 12.5px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .wrap { max-width: 1140px; margin: 0 auto; padding: 28px 20px 64px; }
+    .hero { text-align: center; max-width: 820px; margin: 0 auto 24px; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: var(--emerald); background: var(--emerald-bg); border: 1px solid var(--emerald-border); margin-bottom: 12px; }
+    h1 { font-size: clamp(26px, 3.8vw, 38px); line-height: 1.16; color: var(--emerald-deep); letter-spacing: -0.025em; margin-bottom: 10px; }
+    .hero p { font-size: 15.5px; color: var(--body); }
+    .drop-card { background: var(--surface); border: 2px dashed #93B5AB; border-radius: 14px; padding: 28px 22px; text-align: center; transition: all 0.15s ease; box-shadow: 0 6px 22px rgba(6,78,59,0.05); margin-bottom: 20px; }
+    .drop-card.dragover { border-color: var(--emerald); background: var(--emerald-bg); }
+    .drop-title { font-size: 17px; font-weight: 800; color: var(--emerald-deep); margin-bottom: 6px; }
+    .drop-sub { font-size: 13.5px; color: var(--muted); margin-bottom: 16px; }
+    .drop-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; align-items: center; }
+    .privacy-note { margin-top: 12px; font-size: 12px; color: var(--emerald); font-weight: 600; }
+    .status-banner { display: none; padding: 11px 16px; border-radius: 10px; margin-bottom: 18px; font-size: 13.5px; font-weight: 600; }
+    .status-banner.ok { display: block; background: var(--emerald-bg); border: 1px solid var(--emerald-border); color: var(--emerald-deep); }
+    .status-banner.err { display: block; background: var(--danger-bg); border: 1px solid #FECACA; color: var(--danger); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 820px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } .hide-sm { display: none; } }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi small { display: block; font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; margin-bottom: 4px; }
+    .kpi strong { font-family: var(--font-mono); font-size: 23px; color: var(--text); }
+    .kpi strong.em { color: var(--emerald); }
+    .kpi span { display: block; font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; box-shadow: 0 6px 22px rgba(6,78,59,0.04); margin-bottom: 20px; }
+    .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
+    .panel-head h2 { font-size: 16px; color: var(--emerald-deep); }
+    .q-summary { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 720px) { .q-summary { grid-template-columns: repeat(2, 1fr); } }
+    .q-box { background: var(--surface-soft); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; cursor: pointer; transition: all 0.12s ease; }
+    .q-box:hover { border-color: var(--emerald); }
+    .q-box.active { background: var(--emerald-bg); border-color: var(--emerald); box-shadow: 0 0 0 1px var(--emerald); }
+    .q-box .ql { font-size: 12px; font-weight: 800; color: var(--emerald-deep); }
+    .q-box .qv { font-family: var(--font-mono); font-size: 17px; font-weight: 800; color: var(--text); margin: 2px 0; }
+    .q-box .qc { font-size: 11.5px; color: var(--muted); }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .cat-pill { font-size: 12px; font-weight: 700; padding: 5px 11px; border-radius: 999px; background: var(--surface-soft); border: 1px solid var(--border); color: var(--body); cursor: pointer; }
+    .cat-pill.active { background: var(--emerald-deep); color: #FFFFFF; border-color: var(--emerald-deep); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .toolbar-left, .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    input[type="search"], select { padding: 7px 10px; border: 1px solid #C2D1CC; border-radius: 7px; font-size: 13px; background: #FFFFFF; color: var(--text); font-family: inherit; }
+    input[type="search"] { width: 230px; }
+    .q-pills { display: inline-flex; border: 1px solid #C2D1CC; border-radius: 7px; overflow: hidden; }
+    .q-pill { padding: 6px 11px; font-size: 12.5px; font-weight: 700; background: #FFFFFF; color: var(--body); border: 0; border-right: 1px solid #DCE5E2; cursor: pointer; }
+    .q-pill:last-child { border-right: 0; }
+    .q-pill.active { background: var(--emerald); color: #FFFFFF; }
+    .table-wrap { overflow-x: auto; max-height: 440px; overflow-y: auto; border: 1px solid var(--border); border-radius: 10px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th { position: sticky; top: 0; background: #F8FBFA; color: var(--emerald-deep); font-weight: 700; text-align: left; padding: 10px; border-bottom: 2px solid var(--border); white-space: nowrap; z-index: 2; }
+    td { padding: 9px 10px; border-bottom: 1px solid #EEF2F1; color: var(--body); vertical-align: middle; }
+    tr.excluded td { opacity: 0.5; background: #FAFBFB; }
+    td.mono { font-family: var(--font-mono); white-space: nowrap; }
+    td.num { font-family: var(--font-mono); text-align: right; font-weight: 700; white-space: nowrap; }
+    .badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .b-ok { background: var(--emerald-bg); color: var(--emerald); }
+    .b-warn { background: var(--amber-bg); color: #92400E; }
+    .b-bad { background: var(--danger-bg); color: var(--danger); }
+    .cta-strip { margin-top: 16px; background: linear-gradient(135deg, #064E3B 0%, #0F766E 100%); color: #FFFFFF; border-radius: 14px; padding: 24px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+    .cta-strip h3 { font-size: 20px; margin-bottom: 6px; color: #FFFFFF; }
+    .cta-strip p { font-size: 14px; color: #D1FAE5; max-width: 660px; }
+    .cta-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-white { background: #FFFFFF; color: var(--emerald-deep) !important; }
+    .info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    @media (max-width: 780px) { .info-grid { grid-template-columns: 1fr; } }
+    .info-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .info-card h3 { font-size: 15.5px; color: var(--emerald-deep); margin-bottom: 6px; }
+    .info-card p { font-size: 13.5px; color: var(--body); }
+    .related { margin-top: 26px; padding: 18px 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; font-size: 13.5px; color: var(--body); }
+    .related a { color: var(--emerald); font-weight: 700; text-decoration: none; }
+    .related a:hover { text-decoration: underline; }
+    footer { max-width: 1140px; margin: 0 auto 44px; padding: 0 20px; font-size: 12.5px; color: var(--muted); text-align: center; }
+    footer a { color: var(--emerald); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="https://cleardeskkit.com/" class="logo">
+        <svg viewBox="0 0 128 128" aria-hidden="true">
+          <defs><linearGradient id="cdBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#065F46"/><stop offset="100%" stop-color="#0F766E"/></linearGradient></defs>
+          <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#cdBg)"/>
+          <path d="M24 36 C24 30.5 28.5 26 34 26 L53 26 C57 26 60 28 62.5 31.5 L66 36 L94 36 C99.5 36 104 40.5 104 46 L104 90 C104 95.5 99.5 100 94 100 L34 100 C28.5 100 24 95.5 24 90 Z" fill="#FFFFFF"/>
+          <circle cx="94" cy="92" r="24" fill="#065F46"/><circle cx="94" cy="92" r="20" fill="#F59E0B"/>
+          <path d="M94 81 L94 97 M87 91 L94 98 L101 91" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>ClearDesk TaxReceipt</span>
+      </a>
+      <div class="nav-links">
+        <a href="https://cleardeskkit.com/" class="hide-sm">Home</a>
+        <a href="how-to-export-amazon-orders-2026.html" class="hide-sm">Export Guide</a>
+        <a href="reconcile-amzn-mktp-us-quickbooks.html" class="hide-sm">AMZN Mktp US</a>
+        <a href="amazon-order-history-reporter-alternative.html" class="hide-sm">Compare Tools</a>
+        <a href="https://chromewebstore.google.com/detail/taxreceipt-exporter-for-a/idlpolhhdlhnnbnopbpnplohocpgbnpp" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Add Chrome Extension</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <div class="hero">
+      <div class="pill">100% Browser-Local · Zero Server Uploads · Free Tool</div>
+      <h1>Free Amazon CSV Tax Cleaner &amp; Q1–Q4 Schedule-C Categorizer</h1>
+      <p>Drop your raw Amazon order CSV (including <code>Retail.OrderHistory.1.csv</code> from Amazon Privacy Data Request or any order exporter CSV) to strip personal groceries &amp; canceled orders, summarize Q1–Q4 totals, and download a clean accountant-ready CSV.</p>
+    </div>
+
+    <section class="drop-card" id="dropZone">
+      <div class="drop-title">Drop Your Amazon Orders CSV Here</div>
+      <div class="drop-sub">Supports Amazon Privacy Data Request (<code>Retail.OrderHistory.1.csv</code>), AZAD exports, and standard order CSVs — processed strictly in browser memory.</div>
+      <div class="drop-actions">
+        <input type="file" id="csvFileInput" accept=".csv,text/csv" style="display:none">
+        <button type="button" class="btn btn-primary" id="btnPickFile">Choose CSV File</button>
+        <button type="button" class="btn btn-amber" id="btnLoadSample">Try Sample 25 Orders</button>
+        <button type="button" class="btn btn-outline" id="btnClear" disabled>Reset</button>
+      </div>
+      <div class="privacy-note">🔒 Runs 100% offline inside your browser tab — you can even disconnect Wi-Fi before dropping your CSV.</div>
+    </section>
+
+    <div id="statusBanner" class="status-banner"></div>
+
+    <section class="kpi-grid">
+      <div class="kpi"><small>Deductible Orders</small><strong id="kpiSelected">0</strong><span id="kpiTotalHint">Load a CSV or click Try Sample</span></div>
+      <div class="kpi"><small>Deductible Spend</small><strong class="em" id="kpiSpend">$0.00</strong><span id="kpiScope">Current filter scope</span></div>
+      <div class="kpi"><small>Estimated Sales Tax</small><strong id="kpiTax">$0.00</strong><span>Sum of tax on selected rows</span></div>
+      <div class="kpi"><small>Excluded (Personal/Cancel)</small><strong id="kpiExcluded">0</strong><span id="kpiExcludedAmt">$0.00 removed from write-offs</span></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>Quarterly Estimated Tax Breakdown (Click Any Quarter to Filter)</h2>
+        <div class="toolbar-right">
+          <button type="button" class="btn btn-dark btn-sm" id="btnExportClean" disabled>Download Clean Schedule-C CSV</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExportQbo" disabled>Download QuickBooks CSV</button>
+        </div>
+      </div>
+
+      <div class="q-summary" id="quarterCards">
+        <div class="q-box" data-q="Q1"><div class="ql">Q1 · Jan – Mar</div><div class="qv" id="q1Amt">$0.00</div><div class="qc" id="q1Cnt">0 selected orders</div></div>
+        <div class="q-box" data-q="Q2"><div class="ql">Q2 · Apr – Jun</div><div class="qv" id="q2Amt">$0.00</div><div class="qc" id="q2Cnt">0 selected orders</div></div>
+        <div class="q-box" data-q="Q3"><div class="ql">Q3 · Jul – Sep</div><div class="qv" id="q3Amt">$0.00</div><div class="qc" id="q3Cnt">0 selected orders</div></div>
+        <div class="q-box" data-q="Q4"><div class="ql">Q4 · Oct – Dec</div><div class="qv" id="q4Amt">$0.00</div><div class="qc" id="q4Cnt">0 selected orders</div></div>
+      </div>
+
+      <div class="cat-pills" id="catSummary"></div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <div class="q-pills" id="quarterPills">
+            <button type="button" class="q-pill active" data-q="ALL">Full Year</button>
+            <button type="button" class="q-pill" data-q="Q1">Q1</button>
+            <button type="button" class="q-pill" data-q="Q2">Q2</button>
+            <button type="button" class="q-pill" data-q="Q3">Q3</button>
+            <button type="button" class="q-pill" data-q="Q4">Q4</button>
+          </div>
+          <input type="search" id="searchInput" placeholder="Search item, Order ID, ASIN...">
+          <select id="catFilter">
+            <option value="ALL">All Categories</option>
+            <option value="Equipment">Equipment</option>
+            <option value="Office Supplies">Office Supplies</option>
+            <option value="Software & Cloud">Software &amp; Cloud</option>
+            <option value="Shipping & Packaging">Shipping &amp; Packaging</option>
+            <option value="Other Business">Other Business</option>
+            <option value="Personal">Personal (Excluded)</option>
+          </select>
+        </div>
+        <div class="toolbar-right">
+          <button type="button" class="btn btn-outline btn-sm" id="btnAutoTag" disabled>Smart Auto-Categorize</button>
+          <button type="button" class="btn btn-outline btn-sm" id="btnExcludePersonal" disabled>Uncheck Personal/Refunds</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th><input type="checkbox" id="chkAllVisible" title="Toggle all visible rows"></th>
+              <th>Date</th>
+              <th>Quarter</th>
+              <th>Order ID</th>
+              <th>Item Description</th>
+              <th>Status</th>
+              <th>Tax</th>
+              <th>Total</th>
+              <th>Schedule-C Category</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody">
+            <tr><td colspan="9" style="text-align:center;padding:34px;color:#64748B;">No CSV loaded yet. Click <strong>Try Sample 25 Orders</strong> above or drop any Amazon CSV file.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="cta-strip">
+        <div>
+          <h3>Tired of Waiting Days for Amazon CSVs — And Still Having Zero PDF Receipts?</h3>
+          <p>Raw Amazon CSVs never include printable PDF invoices, and often miss Digital (<code>D01-</code>) orders. Install our 100% local Chrome extension to sync your full year of <strong>Physical + Digital orders</strong> automatically and export <strong>Ctrl+F searchable vector PDF receipts &amp; a Merged CPA Tax Binder</strong>. Free unlimited CSV + 5 PDFs; Early-Bird Pro starts at <strong>$9 one-time</strong> (reg. $19) or <strong>$19 All-Years</strong> (reg. $29) — zero subscriptions.</p>
+        </div>
+        <div class="cta-btns">
+          <a href="https://chromewebstore.google.com/detail/taxreceipt-exporter-for-a/idlpolhhdlhnnbnopbpnplohocpgbnpp" target="_blank" rel="noopener noreferrer" class="btn btn-amber">Install Free Chrome Extension →</a>
+          <a href="https://cleardeskkit.com/#pricing" class="btn btn-white">Compare Free vs. $9 Pro</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="info-grid">
+      <div class="info-card">
+        <h3>Works With Amazon Privacy CSV</h3>
+        <p>Auto-maps Amazon's official <code>Retail.OrderHistory.1.csv</code> headers (<code>Order Date</code>, <code>Order ID</code>, <code>Product Name</code>, <code>Total Owed</code>, <code>Shipment Item Subtotal Tax</code>, <code>Order Status</code>) plus generic order history exports.</p>
+      </div>
+      <div class="info-card">
+        <h3>Instant Personal Expense Filter</h3>
+        <p>Automatically flags Whole Foods groceries, coffee, snacks, pet food, household toiletries, canceled orders, and refunded rows so you don't accidentally overstate Schedule-C write-offs.</p>
+      </div>
+      <div class="info-card">
+        <h3>Need Searchable PDFs for Your CPA?</h3>
+        <p>IRS reviewers and CPAs often ask for actual itemized PDFs behind <code>AMZN Mktp US</code> charges. Our Chrome extension generates native Ctrl+F searchable PDFs mapped 1-to-1 to your CSV.</p>
+      </div>
+    </section>
+
+    <div class="related">
+      <strong>More Free 2026 US Tax &amp; Bookkeeping Resources:</strong><br>
+      → <a href="how-to-export-amazon-orders-2026.html">How to Export Amazon Order History to CSV &amp; PDF in 2026 (3 Working Methods)</a><br>
+      → <a href="reconcile-amzn-mktp-us-quickbooks.html">How to Match "AMZN Mktp US" Credit Card Charges in QuickBooks Online</a><br>
+      → <a href="amazon-order-history-reporter-alternative.html">Amazon Order History Reporter Alternative: When You Need Searchable Tax PDFs</a><br>
+      → <a href="amazon-receipts-irs-schedule-c-guide.html">IRS Schedule-C Amazon Receipt &amp; CPA Checklist</a>
+    </div>
+  </main>
+
+  <footer>
+    For general bookkeeping preparation only — not formal tax advice. Always review deductions with a qualified CPA.<br>
+    ClearDesk Tools · 100% client-side utility · <a href="https://cleardeskkit.com/">cleardeskkit.com</a> · <a href="privacy.html">Privacy Policy</a>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const CATEGORIES = [
+      'Equipment',
+      'Office Supplies',
+      'Software & Cloud',
+      'Shipping & Packaging',
+      'Other Business',
+      'Personal'
+    ];
+
+    const RULES = [
+      { cat: 'Personal', re: /whole foods|grocery|groceries|coffee|beans|snack|dog food|cat food|pet |shampoo|toothpaste|vitamin|laundry|paper towel|toilet paper|diaper|snack|chocolate|kitchen|pillow|socks|t-shirt/i },
+      { cat: 'Equipment', re: /monitor|ultrasharp|printer|brother|laser|microphone|shure|webcam|keyboard|mouse|logitech|ssd|nvme|dock|hub|power bank|anker|laptop|chair|desk|tripod|router|camera|headset/i },
+      { cat: 'Software & Cloud', re: /turbotax|quickbooks|microsoft 365|adobe|software|license|kindle|audible|ebook|guide|handbook|domain|cloud|tax software/i },
+      { cat: 'Shipping & Packaging', re: /thermal label|shipping label|poly mailer|packing tape|cardboard box|bubble wrap|postal scale|envelope|bubble mailer|packaging/i },
+      { cat: 'Office Supplies', re: /printer paper|toner|ink cartridge|file folder|binder|pen |pens|marker|notebook|stapler|sticky note|desk pad|whiteboard|calendar|shredder|storage box/i }
+    ];
+
+    const SAMPLE_ROWS = [
+      { date: '2026-01-14', orderId: '112-8492011-4829104', item: 'Dell UltraSharp 27" 4K USB-C Hub Monitor (U2723QE)', asin: 'B0C5RW89L2', status: 'Delivered', tax: 38.40, total: 518.39, payment: 'Amex •••• 1004' },
+      { date: '2026-01-22', orderId: '114-2901847-6120934', item: 'Whole Foods Market Organic Dark Roast Coffee Beans, 24 oz', asin: 'B074J5W2Q1', status: 'Delivered', tax: 2.32, total: 64.29, payment: 'Visa •••• 8810' },
+      { date: '2026-02-03', orderId: '114-3910482-7710293', item: 'Brother HL-L2350DW Compact Monochrome Laser Printer', asin: 'B0763WDSYZ', status: 'Delivered', tax: 18.40, total: 248.38, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-02-17', orderId: '111-9928374-2201938', item: 'Shure MV7+ Podcast & Conference USB-C Dynamic Microphone', asin: 'B0CTD252N4', status: 'Delivered', tax: 22.32, total: 301.32, payment: 'Amex •••• 1004' },
+      { date: '2026-03-05', orderId: '114-5561928-3391827', item: 'Poly Mailers 10x13 Inch Self-Sealing Envelopes (500-Pack)', asin: 'B07Q6S1Z2M', status: 'Delivered', tax: 2.80, total: 43.78, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-03-19', orderId: 'D01-7729104-9182736', item: 'QuickBooks Desktop & Freelance Tax Guide 2026 (Kindle Edition)', asin: 'B09X7K2M4P', status: 'Digital', tax: 0.00, total: 24.99, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-03-22', orderId: '113-1192837-6620194', item: 'Pendaflex Hanging File Folders, Letter Size, Box of 50 & Bankers Boxes', asin: 'B00006IF6A', status: 'Delivered', tax: 6.24, total: 84.21, payment: 'Amex •••• 1004' },
+      { date: '2026-04-08', orderId: '111-5028471-6629105', item: 'Logitech MX Master 3S Wireless Performance Mouse — Graphite', asin: 'B09HM94VDS', status: 'Delivered', tax: 8.00, total: 107.99, payment: 'Amex •••• 1004' },
+      { date: '2026-04-10', orderId: 'D01-6629104-1192837', item: 'TurboTax Home & Business 2026 Federal + State (Digital Download)', asin: 'B0DFK82M9Q', status: 'Digital', tax: 0.00, total: 118.79, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-04-19', orderId: '112-4091823-9901274', item: 'Purina Pro Plan Adult Dry Dog Food, 35 lb Bag', asin: 'B001QCKS5G', status: 'Delivered', tax: 5.90, total: 79.88, payment: 'Visa •••• 8810' },
+      { date: '2026-05-04', orderId: '114-2938471-5561928', item: '4x6 Direct Thermal Shipping Labels (2,000 Fanfold Labels)', asin: 'B07T6R9L1K', status: 'Delivered', tax: 4.96, total: 66.95, payment: 'Amex •••• 1004' },
+      { date: '2026-05-18', orderId: '113-7741029-4410293', item: 'Samsung T7 Shield 2TB Portable NVMe SSD (Client Backups)', asin: 'B09VLHR4DN', status: 'Delivered', tax: 13.60, total: 183.59, payment: 'Amex •••• 1004' },
+      { date: '2026-05-29', orderId: '111-3301928-1129481', item: 'USB-C Docking Station Triple Display (Canceled Before Shipment)', asin: 'B08B3XNZGS', status: 'Canceled', tax: 0.00, total: 149.99, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-06-11', orderId: '112-8812039-7712039', item: 'Hammermill Printer Paper, 20 lb Copy Paper, 5 Reams (2,500 Sheets)', asin: 'B00006IE1O', status: 'Delivered', tax: 3.12, total: 42.11, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-06-25', orderId: '114-9901283-4421098', item: 'Anker 737 Power Bank (PowerCore 24K) 140W Laptop Charger', asin: 'B09VPHVT2Z', status: 'Delivered', tax: 8.80, total: 118.79, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-07-09', orderId: '113-6612093-8821093', item: 'Brother TN760 High Yield Black Toner Cartridge (2-Pack)', asin: 'B07B27K9J1', status: 'Delivered', tax: 11.92, total: 160.90, payment: 'Amex •••• 1004' },
+      { date: '2026-07-21', orderId: '111-7728192-5510293', item: 'Ergonomic Foot Rest & Standing Desk Anti-Fatigue Mat', asin: 'B07L4L2W1N', status: 'Refunded', tax: 4.40, total: 59.39, payment: 'Amex •••• 1004' },
+      { date: '2026-08-06', orderId: 'D01-4420193-8810294', item: 'Microsoft 365 Business Personal Annual Key (Digital Code)', asin: 'B07F3TQ6DQ', status: 'Digital', tax: 0.00, total: 69.99, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-08-19', orderId: '112-5510293-7720194', item: 'Accuteck 50lb Digital Postal Shipping Scale (USB/AC)', asin: 'B00SMNLF4M', status: 'Delivered', tax: 2.39, total: 32.29, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-09-12', orderId: '114-1182930-9910283', item: 'Bounty Quick-Size Paper Towels, 12 Family Rolls (Household)', asin: 'B079VP6DH5', status: 'Delivered', tax: 2.64, total: 35.63, payment: 'Visa •••• 8810' },
+      { date: '2026-09-28', orderId: '113-4429102-3310294', item: 'Heavy-Duty Clear Packing Tape Refill Rolls (12-Pack)', asin: 'B07D5F2K1M', status: 'Delivered', tax: 2.16, total: 29.15, payment: 'Amex •••• 1004' },
+      { date: '2026-10-14', orderId: '112-7729104-1102938', item: 'Elgato Facecam MK.2 Full HD 1080p60 Client Call Webcam', asin: 'B0CW154632', status: 'Delivered', tax: 12.00, total: 161.99, payment: 'Amex •••• 1004' },
+      { date: '2026-11-03', orderId: '114-8829104-6620192', item: 'Corrugated Cardboard Shipping Boxes 12x9x4 (50-Pack)', asin: 'B085M9W2K1', status: 'Delivered', tax: 5.52, total: 74.51, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-11-18', orderId: '111-6620192-3391028', item: 'Pilot G2 Gel Roller Pens, Fine Point Black (36-Count) & Legal Pads', asin: 'B001GAOTSW', status: 'Delivered', tax: 3.04, total: 41.03, payment: 'Chase Visa •••• 4242' },
+      { date: '2026-12-07', orderId: '113-9920183-5520193', item: 'Client Year-End Gift Note Cards & Metallic Envelopes (100-Pack)', asin: 'B08L9K2N4P', status: 'Delivered', tax: 2.88, total: 38.87, payment: 'Amex •••• 1004' }
+    ];
+
+    let rows = [];
+    let activeQuarter = 'ALL';
+    let activeCatPill = 'ALL';
+
+    const $ = (id) => document.getElementById(id);
+
+    function parseCsv(text) {
+      const clean = text.replace(/^\uFEFF/, '');
+      const result = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+      for (let i = 0; i < clean.length; i++) {
+        const ch = clean[i];
+        const next = clean[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && next === '"') { field += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { field += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === ',') { row.push(field.trim()); field = ''; }
+          else if (ch === '\r' && next === '\n') { row.push(field.trim()); result.push(row); row = []; field = ''; i++; }
+          else if (ch === '\n' || ch === '\r') { row.push(field.trim()); result.push(row); row = []; field = ''; }
+          else { field += ch; }
+        }
+      }
+      if (field.length > 0 || row.length > 0) { row.push(field.trim()); result.push(row); }
+      return result.filter((r) => r.some((c) => c !== ''));
+    }
+
+    function parseMoney(val) {
+      if (val == null || val === '') return 0;
+      const s = String(val).replace(/[^0-9.\-]/g, '');
+      const n = parseFloat(s);
+      return Number.isFinite(n) ? n : 0;
+    }
+
+    function normalizeDate(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      const iso = s.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);
+      if (iso) return `${iso[1]}-${iso[2].padStart(2, '0')}-${iso[3].padStart(2, '0')}`;
+      const us = s.match(/(\d{1,2})\/(\d{1,2})\/(\d{2,4})/);
+      if (us) {
+        const y = us[3].length === 2 ? '20' + us[3] : us[3];
+        return `${y}-${us[1].padStart(2, '0')}-${us[2].padStart(2, '0')}`;
+      }
+      const d = new Date(s);
+      if (!isNaN(d.getTime())) {
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+      return s.slice(0, 10);
+    }
+
+    function getQuarter(dateStr) {
+      const m = Number((dateStr || '').split('-')[1]);
+      if (m >= 1 && m <= 3) return 'Q1';
+      if (m >= 4 && m <= 6) return 'Q2';
+      if (m >= 7 && m <= 9) return 'Q3';
+      if (m >= 10 && m <= 12) return 'Q4';
+      return 'Q1';
+    }
+
+    function guessCategory(itemText, orderId) {
+      const text = `${itemText || ''} ${orderId || ''}`;
+      for (const r of RULES) {
+        if (r.re.test(text)) return r.cat;
+      }
+      if (/^D01-/i.test(orderId || '')) return 'Software & Cloud';
+      return 'Other Business';
+    }
+
+    function isBadStatus(status) {
+      return /cancel|refund|return/i.test(String(status || ''));
+    }
+
+    function findCol(headers, candidates) {
+      const lower = headers.map((h) => h.toLowerCase().replace(/[^a-z0-9]/g, ''));
+      for (const c of candidates) {
+        const idx = lower.indexOf(c);
+        if (idx !== -1) return idx;
+      }
+      for (const c of candidates) {
+        const idx = lower.findIndex((h) => h.includes(c));
+        if (idx !== -1) return idx;
+      }
+      return -1;
+    }
+
+    function ingestCsvText(text, fileName) {
+      const matrix = parseCsv(text);
+      if (matrix.length < 2) {
+        setStatus('Could not find at least a header row and 1 data row in that CSV file.', true);
+        return;
+      }
+      const headers = matrix[0];
+      const iDate = findCol(headers, ['orderdate', 'date', 'purchasedate', 'shipdate']);
+      const iOrder = findCol(headers, ['orderid', 'ordernumber', 'amazonorderid']);
+      const iItem = findCol(headers, ['productname', 'title', 'itemdescription', 'items', 'description', 'product']);
+      const iAsin = findCol(headers, ['asin', 'sku']);
+      const iStatus = findCol(headers, ['orderstatus', 'status', 'shipmentstatus']);
+      const iTotal = findCol(headers, ['totalowed', 'itemtotal', 'ordertotal', 'total', 'amount', 'unitprice']);
+      const iTax = findCol(headers, ['shipmentitemsubtotaltax', 'unitpricetax', 'salestax', 'tax']);
+      const iPay = findCol(headers, ['paymentinstrumenttype', 'paymentmethod', 'payment', 'card']);
+
+      if (iOrder === -1 && iItem === -1 && iTotal === -1) {
+        setStatus('Unrecognized CSV headers. Expected Amazon columns like Order Date, Order ID, Product Name, or Total Owed.', true);
+        return;
+      }
+
+      const parsed = [];
+      for (let r = 1; r < matrix.length; r++) {
+        const cols = matrix[r];
+        const date = normalizeDate(iDate >= 0 ? cols[iDate] : '');
+        const orderId = iOrder >= 0 ? (cols[iOrder] || '') : `ROW-${r}`;
+        const item = iItem >= 0 ? (cols[iItem] || '(Unnamed Item)') : '(Order Item)';
+        const asin = iAsin >= 0 ? (cols[iAsin] || '') : '';
+        const status = iStatus >= 0 ? (cols[iStatus] || 'Delivered') : 'Delivered';
+        const total = Math.abs(parseMoney(iTotal >= 0 ? cols[iTotal] : 0));
+        const tax = Math.abs(parseMoney(iTax >= 0 ? cols[iTax] : 0));
+        const payment = iPay >= 0 ? (cols[iPay] || '') : '';
+        const category = guessCategory(item, orderId);
+        const selected = category !== 'Personal' && !isBadStatus(status);
+        parsed.push({ id: r, date, quarter: getQuarter(date), orderId, item, asin, status, tax, total, payment, category, selected });
+      }
+      rows = parsed;
+      activeQuarter = 'ALL';
+      activeCatPill = 'ALL';
+      $('catFilter').value = 'ALL';
+      $('searchInput').value = '';
+      setStatus(`Loaded ${rows.length} rows locally from "${fileName}" — auto-categorized & excluded personal/canceled/refunded rows.`, false);
+      enableControls(true);
+      renderAll();
+    }
+
+    function loadSample() {
+      rows = SAMPLE_ROWS.map((s, idx) => {
+        const category = guessCategory(s.item, s.orderId);
+        const selected = category !== 'Personal' && !isBadStatus(s.status);
+        return { id: idx + 1, ...s, quarter: getQuarter(s.date), category, selected };
+      });
+      activeQuarter = 'ALL';
+      activeCatPill = 'ALL';
+      $('catFilter').value = 'ALL';
+      $('searchInput').value = '';
+      setStatus('Loaded 25 realistic 2026 sample orders locally (including Whole Foods groceries, Digital D01 orders, 1 canceled & 1 refunded order).', false);
+      enableControls(true);
+      renderAll();
+    }
+
+    function enableControls(on) {
+      ['btnClear', 'btnExportClean', 'btnExportQbo', 'btnAutoTag', 'btnExcludePersonal'].forEach((id) => {
+        $(id).disabled = !on;
+      });
+    }
+
+    function setStatus(msg, isErr) {
+      const el = $('statusBanner');
+      el.textContent = msg;
+      el.className = 'status-banner ' + (isErr ? 'err' : 'ok');
+    }
+
+    function fmt(n) {
+      return '$' + Number(n || 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getFilteredRows() {
+      const q = $('searchInput').value.trim().toLowerCase();
+      const catSel = $('catFilter').value;
+      return rows.filter((r) => {
+        if (activeQuarter !== 'ALL' && r.quarter !== activeQuarter) return false;
+        if (catSel !== 'ALL' && r.category !== catSel) return false;
+        if (activeCatPill !== 'ALL' && r.category !== activeCatPill) return false;
+        if (q) {
+          const hay = `${r.orderId} ${r.item} ${r.asin} ${r.payment} ${r.category} ${r.date}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderAll() {
+      // Sync quarter pills & cards
+      document.querySelectorAll('#quarterPills .q-pill').forEach((b) => b.classList.toggle('active', b.dataset.q === activeQuarter));
+      document.querySelectorAll('#quarterCards .q-box').forEach((b) => b.classList.toggle('active', b.dataset.q === activeQuarter));
+
+      // Quarterly totals across all selected rows
+      ['Q1', 'Q2', 'Q3', 'Q4'].forEach((q) => {
+        const qr = rows.filter((r) => r.quarter === q && r.selected);
+        const sum = qr.reduce((a, b) => a + b.total, 0);
+        $(q.toLowerCase() + 'Amt').textContent = fmt(sum);
+        $(q.toLowerCase() + 'Cnt').textContent = `${qr.length} selected order${qr.length === 1 ? '' : 's'}`;
+      });
+
+      const scoped = activeQuarter === 'ALL' ? rows : rows.filter((r) => r.quarter === activeQuarter);
+      const selRows = scoped.filter((r) => r.selected);
+      const excRows = scoped.filter((r) => !r.selected);
+
+      $('kpiSelected').textContent = `${selRows.length} / ${scoped.length}`;
+      $('kpiTotalHint').textContent = activeQuarter === 'ALL' ? 'Full year selected' : `${activeQuarter} selected`;
+      $('kpiSpend').textContent = fmt(selRows.reduce((a, b) => a + b.total, 0));
+      $('kpiScope').textContent = activeQuarter === 'ALL' ? 'Full year deductible total' : `${activeQuarter} deductible total`;
+      $('kpiTax').textContent = fmt(selRows.reduce((a, b) => a + b.tax, 0));
+      $('kpiExcluded').textContent = String(excRows.length);
+      $('kpiExcludedAmt').textContent = `${fmt(excRows.reduce((a, b) => a + b.total, 0))} excluded from deductions`;
+
+      // Category summary pills
+      const catMap = {};
+      selRows.forEach((r) => {
+        if (!catMap[r.category]) catMap[r.category] = { cnt: 0, amt: 0 };
+        catMap[r.category].cnt += 1;
+        catMap[r.category].amt += r.total;
+      });
+      const catWrap = $('catSummary');
+      catWrap.innerHTML = '';
+      if (rows.length > 0) {
+        const allBtn = document.createElement('button');
+        allBtn.type = 'button';
+        allBtn.className = 'cat-pill' + (activeCatPill === 'ALL' ? ' active' : '');
+        allBtn.textContent = `All Selected (${selRows.length}) · ${fmt(selRows.reduce((a, b) => a + b.total, 0))}`;
+        allBtn.onclick = () => { activeCatPill = 'ALL'; renderAll(); };
+        catWrap.appendChild(allBtn);
+
+        Object.entries(catMap).sort((a, b) => b[1].amt - a[1].amt).forEach(([cat, info]) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-pill' + (activeCatPill === cat ? ' active' : '');
+          btn.textContent = `${cat} (${info.cnt}) · ${fmt(info.amt)}`;
+          btn.onclick = () => { activeCatPill = activeCatPill === cat ? 'ALL' : cat; renderAll(); };
+          catWrap.appendChild(btn);
+        });
+      }
+
+      // Render rows
+      const visible = getFilteredRows();
+      const tbody = $('tableBody');
+      if (visible.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align:center;padding:28px;color:#64748B;">No matching rows in current filter.</td></tr>';
+        $('chkAllVisible').checked = false;
+        return;
+      }
+
+      $('chkAllVisible').checked = visible.every((r) => r.selected);
+      tbody.innerHTML = visible.map((r) => {
+        const badgeCls = isBadStatus(r.status) ? 'b-bad' : (/digital/i.test(r.status) ? 'b-warn' : 'b-ok');
+        const opts = CATEGORIES.map((c) => `<option value="${c}"${r.category === c ? ' selected' : ''}>${c}</option>`).join('');
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        return `<tr class="${r.selected ? '' : 'excluded'}">
+          <td><input type="checkbox" class="row-chk" data-id="${r.id}" ${r.selected ? 'checked' : ''}></td>
+          <td class="mono">${esc(r.date)}</td>
+          <td class="mono">${esc(r.quarter)}</td>
+          <td class="mono">${esc(r.orderId)}</td>
+          <td><strong>${esc(r.item)}</strong>${r.asin ? `<br><span style="font-size:11.5px;color:#64748B">ASIN: ${esc(r.asin)}${r.payment ? ' · ' + esc(r.payment) : ''}</span>` : ''}</td>
+          <td><span class="badge ${badgeCls}">${esc(r.status)}</span></td>
+          <td class="num">${fmt(r.tax)}</td>
+          <td class="num">${fmt(r.total)}</td>
+          <td><select class="row-cat" data-id="${r.id}">${opts}</select></td>
+        </tr>`;
+      }).join('');
+
+      tbody.querySelectorAll('.row-chk').forEach((chk) => {
+        chk.addEventListener('change', (e) => {
+          const item = rows.find((x) => x.id === Number(e.target.dataset.id));
+          if (item) { item.selected = e.target.checked; renderAll(); }
+        });
+      });
+      tbody.querySelectorAll('.row-cat').forEach((sel) => {
+        sel.addEventListener('change', (e) => {
+          const item = rows.find((x) => x.id === Number(e.target.dataset.id));
+          if (item) {
+            item.category = e.target.value;
+            if (item.category === 'Personal') item.selected = false;
+            renderAll();
+          }
+        });
+      });
+    }
+
+    function csvEsc(v) {
+      const s = String(v == null ? '' : v);
+      return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+    }
+
+    function triggerDownload(csvString, filename) {
+      const blob = new Blob(['\uFEFF' + csvString], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function exportCsv(mode) {
+      const target = getFilteredRows().filter((r) => r.selected);
+      if (target.length === 0) {
+        setStatus('No selected deductible rows to export in the current view.', true);
+        return;
+      }
+      const tag = activeQuarter === 'ALL' ? 'FullYear' : activeQuarter;
+      if (mode === 'qbo') {
+        const header = ['Date', 'Description', 'Amount', 'Schedule-C Category', 'Order ID', 'ASIN', 'Sales Tax', 'Payment Method'];
+        const lines = [header.join(',')].concat(target.map((r) => [
+          r.date,
+          `Amazon - ${r.item}`,
+          (-Math.abs(r.total)).toFixed(2),
+          r.category,
+          r.orderId,
+          r.asin,
+          r.tax.toFixed(2),
+          r.payment
+        ].map(csvEsc).join(',')));
+        triggerDownload(lines.join('\r\n'), `ClearDesk_QuickBooks_${tag}_Clean.csv`);
+        setStatus(`Exported ${target.length} deductible orders to QuickBooks CSV (signed negative expense format).`, false);
+      } else {
+        const header = ['Date', 'Quarter', 'Order ID', 'Item Description', 'ASIN', 'Status', 'Schedule-C Category', 'Sales Tax', 'Total', 'Payment Method'];
+        const lines = [header.join(',')].concat(target.map((r) => [
+          r.date, r.quarter, r.orderId, r.item, r.asin, r.status, r.category, r.tax.toFixed(2), r.total.toFixed(2), r.payment
+        ].map(csvEsc).join(',')));
+        triggerDownload(lines.join('\r\n'), `ClearDesk_ScheduleC_${tag}_Clean.csv`);
+        setStatus(`Exported ${target.length} cleaned Schedule-C rows to CSV (UTF-8 BOM ready for Excel).`, false);
+      }
+    }
+
+    // Event wiring
+    $('btnPickFile').addEventListener('click', () => $('csvFileInput').click());
+    $('csvFileInput').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => ingestCsvText(String(reader.result || ''), file.name);
+      reader.readAsText(file);
+      e.target.value = '';
+    });
+
+    const dz = $('dropZone');
+    dz.addEventListener('dragover', (e) => { e.preventDefault(); dz.classList.add('dragover'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('dragover'));
+    dz.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dz.classList.remove('dragover');
+      const file = e.dataTransfer.files && e.dataTransfer.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => ingestCsvText(String(reader.result || ''), file.name);
+      reader.readAsText(file);
+    });
+
+    $('btnLoadSample').addEventListener('click', loadSample);
+    $('btnClear').addEventListener('click', () => {
+      rows = [];
+      activeQuarter = 'ALL';
+      activeCatPill = 'ALL';
+      $('statusBanner').className = 'status-banner';
+      enableControls(false);
+      renderAll();
+    });
+    $('btnAutoTag').addEventListener('click', () => {
+      rows.forEach((r) => {
+        r.category = guessCategory(r.item, r.orderId);
+        r.selected = r.category !== 'Personal' && !isBadStatus(r.status);
+      });
+      setStatus('Re-ran Smart Auto-Categorize across all loaded orders.', false);
+      renderAll();
+    });
+    $('btnExcludePersonal').addEventListener('click', () => {
+      let c = 0;
+      rows.forEach((r) => {
+        if ((r.category === 'Personal' || isBadStatus(r.status)) && r.selected) { r.selected = false; c++; }
+      });
+      setStatus(`Unchecked ${c} personal, canceled, or refunded row(s).`, false);
+      renderAll();
+    });
+    $('btnExportClean').addEventListener('click', () => exportCsv('clean'));
+    $('btnExportQbo').addEventListener('click', () => exportCsv('qbo'));
+
+    document.querySelectorAll('#quarterPills .q-pill').forEach((b) => {
+      b.addEventListener('click', () => { activeQuarter = b.dataset.q; renderAll(); });
+    });
+    document.querySelectorAll('#quarterCards .q-box').forEach((b) => {
+      b.addEventListener('click', () => { activeQuarter = activeQuarter === b.dataset.q ? 'ALL' : b.dataset.q; renderAll(); });
+    });
+    $('searchInput').addEventListener('input', renderAll);
+    $('catFilter').addEventListener('change', renderAll);
+    $('chkAllVisible').addEventListener('change', (e) => {
+      const visible = getFilteredRows();
+      visible.forEach((r) => { r.selected = e.target.checked; });
+      renderAll();
+    });
+  })();
+  </script>
+</body>
+</html>
